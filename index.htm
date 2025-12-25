@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIX BEAT | Professional Sound Engineering</title>
+    <link rel="icon" type="image/x-icon" href="https://i.postimg.cc/WbqXPxsG/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --accent-red: #b2e639;
+            --accent-gold: #d4af37;
+            --metallic-gray: #7d7d7d;
+            --light-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--light-gray);
+            overflow-x: hidden;
+        }
+
+        /* Header with Logo */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background-color: rgba(10, 10, 10, 0.95);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+
+        .site-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .site-title span {
+            color: var(--accent-red);
+        }
+
+        /* Cinematic Intro */
+        #cinematic-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #000;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .cd-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 40px;
+        }
+
+        .cd-disc {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            animation: rotate 20s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cd-disc::before {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #000 0%, #222 100%);
+        }
+
+        .cd-disc::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--accent-red);
+            z-index: 2;
+        }
+
+        .cd-hole {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #000;
+            z-index: 1;
+        }
+
+        .logo-center {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .logo-center-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .intro-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1.5s;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .main-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Main Engineering Section */
+        .engineering-section {
+            min-height: 100vh;
+            padding: 140px 50px 80px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            color: var(--accent-red);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Compressor Interface Container */
+        .compressor-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* CLA-3A Compressor Interface */
+        .cla3a-compressor {
+            width: 700px;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a, #1a1a1a);
+            border-radius: 20px;
+            border: 3px solid var(--metallic-gray);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+            margin-bottom: 50px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            overflow: hidden;
+        }
+
+        .compressor-title {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-dark);
+            padding: 0 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            z-index: 2;
+        }
+
+        /* Compressor Knobs */
+        .compressor-knobs {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .knob-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .knob-label {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .knob {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #333, #000, #333);
+            border: 3px solid var(--metallic-gray);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .knob::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-red);
+        }
+
+        .knob-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 3px;
+            background-color: var(--accent-red);
+            transform-origin: left center;
+            transform: translate(0, -50%) rotate(45deg);
+        }
+
+        /* VU Meters */
+        .vu-meters {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .vu-meter {
+            height: 200px;
+            background-color: #000;
+            border: 2px solid var(--metallic-gray);
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vu-level {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, var(--accent-red), #b2e639);
+            transition: height 0.5s ease;
+        }
+
+        .vu-scale {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 5px 10px;
+        }
+
+        .vu-scale-line {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .vu-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* Start Button */
+        .start-button {
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(178, 230, 57, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(178, 230, 57, 0.5);
+            background-color: #c1121f;
+        }
+
+        .start-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .start-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .start-button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        /* File Upload Interface */
+        .upload-interface {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 15px;
+            border: 2px solid var(--accent-red);
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            display: none;
+            margin-top: 30px;
+        }
+
+        .upload-interface.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .upload-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Upload Sections */
+        .upload-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(125, 125, 125, 0.3);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--light-gray);
+        }
+
+        .add-file-btn {
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-file-btn:hover {
+            background-color: var(--accent-gold);
+            transform: rotate(90deg);
+        }
+
+        .add-file-btn.disabled {
+            background-color: var(--metallic-gray);
+            cursor: not-allowed;
+        }
+
+        .add-file-btn.disabled:hover {
+            transform: none;
+            background-color: var(--metallic-gray);
+        }
+
+        /* File Input Groups */
+        .file-input-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-input {
+            flex: 1;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--metallic-gray);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .file-input:focus {
+            outline: none;
+            border-color: var(--accent-red);
+        }
+
+        .remove-file-btn {
+            background-color: #c1121f;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-file-btn:hover {
+            background-color: #ff0000;
+            transform: scale(1.1);
+        }
+
+        /* Important Note */
+        .important-note {
+            background-color: rgba(178, 230, 57, 0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .note-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-red);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .note-text {
+            color: var(--light-gray);
+            line-height: 1.6;
+        }
+
+        .note-highlight {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Google Drive Link Input */
+        .drive-link-section {
+            margin: 30px 0;
+        }
+
+        .drive-input {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--metallic-gray);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .drive-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        /* Submit Button */
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(90deg, var(--accent-red), #128C7E);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            box-shadow: 0 0 20px rgba(178, 230, 57, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(178, 230, 57, 0.5);
+            background: linear-gradient(90deg, #128C7E, var(--accent-red));
+        }
+
+        .submit-button:disabled {
+            background: var(--metallic-gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000;
+            padding: 40px 100px;
+            text-align: center;
+            border-top: 1px solid var(--secondary-dark);
+            margin-top: 80px;
+        }
+
+        .footer-logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-img {
+            height: 60px;
+            width: auto;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .footer-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-red);
+        }
+
+        .footer-text {
+            color: var(--metallic-gray);
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: rgba(0, 0, 0, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--accent-gold);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s ease;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+        }
+
+        .notification.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: all;
+        }
+
+        .notification-title {
+            color: var(--accent-red);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .notification-text {
+            color: var(--light-gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .notification-close {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .notification-close:hover {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .engineering-section {
+                padding: 140px 40px 80px 40px;
+            }
+            
+            .cla3a-compressor {
+                width: 600px;
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .cla3a-compressor {
+                width: 500px;
+                height: 300px;
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr 1fr;
+                padding: 20px;
+            }
+            
+            .compressor-title {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .footer {
+                padding: 40px 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-header {
+                padding: 0 15px;
+                height: 60px;
+            }
+            
+            .header-logo {
+                height: 40px;
+                margin-right: 15px;
+            }
+            
+            .site-title {
+                font-size: 1.5rem;
+            }
+            
+            .engineering-section {
+                padding: 120px 30px 60px 30px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .cla3a-compressor {
+                width: 100%;
+                max-width: 400px;
+                height: 500px;
+            }
+            
+            .upload-interface {
+                padding: 30px 20px;
+            }
+            
+            .footer {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .engineering-section {
+                padding: 110px 20px 50px 20px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .cla3a-compressor {
+                height: 450px;
+            }
+            
+            .cd-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .logo-center {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .logo-center-img {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .intro-text {
+                font-size: 1.2rem;
+            }
+            
+            .footer {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .compressor-title {
+                font-size: 1.2rem;
+            }
+            
+            .start-button {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+            
+            .upload-title {
+                font-size: 1.5rem;
+            }
+            
+            .section-label {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <h3 class="notification-title">Submission Successful!</h3>
+        <p class="notification-text">Your files and information have been sent to <span class="note-highlight">mix8eat@gmail.com</span>. We will contact you shortly regarding your sound engineering project.</p>
+        <button class="notification-close">Close</button>
+    </div>
+
+    <!-- Header with Logo -->
+    <header class="site-header">
+        <img src="https://i.postimg.cc/wMv4Jv86/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).png" alt="MIX BEAT Logo" class="header-logo">
+        <h1 class="site-title">MIX <span>BEAT</span> ENGINEERING</h1>
+    </header>
+
+    <!-- Cinematic Intro -->
+    <div id="cinematic-intro">
+        <div class="cd-container">
+            <div class="cd-disc">
+                <div class="cd-hole"></div>
+                <div class="logo-center">
+                    <img src="https://i.postimg.cc/wMv4Jv86/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).png" alt="MIX BEAT Logo" class="logo-center-img">
+                </div>
+            </div>
+        </div>
+        <div class="intro-text">Professional Sound Engineering</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Engineering Section -->
+        <section class="engineering-section">
+            <h2 class="section-title">CLA-3A COMPRESSOR STUDIO</h2>
+            
+            <div class="compressor-container">
+                <!-- CLA-3A Compressor Interface -->
+                <div class="cla3a-compressor">
+                    <div class="compressor-title">Universal Audio CLA-3A</div>
+                    
+                    <!-- Left Side - Knobs -->
+                    <div class="compressor-knobs">
+                        <div class="knob-group">
+                            <div class="knob" id="gainKnob">
+                                <div class="knob-indicator"></div>
+                            </div>
+                            <div class="knob-label">Input Gain</div>
+                        </div>
+                        
+                        <div class="knob-group">
+                            <div class="knob" id="peakKnob">
+                                <div class="knob-indicator"></div>
+                            </div>
+                            <div class="knob-label">Peak Reduction</div>
+                        </div>
+                        
+                        <div class="knob-group">
+                            <div class="knob" id="outputKnob">
+                                <div class="knob-indicator"></div>
+                            </div>
+                            <div class="knob-label">Output Level</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side - VU Meters -->
+                    <div class="vu-meters">
+                        <div class="vu-meter">
+                            <div class="vu-level" id="inputLevel"></div>
+                            <div class="vu-scale">
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                            </div>
+                            <div class="vu-label">Input</div>
+                        </div>
+                        
+                        <div class="vu-meter">
+                            <div class="vu-level" id="outputLevel"></div>
+                            <div class="vu-scale">
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                                <div class="vu-scale-line"></div>
+                            </div>
+                            <div class="vu-label">Output</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Start Button -->
+                <button class="start-button" id="startButton">
+                    <i class="fas fa-play-circle"></i> START ENGINEERING
+                </button>
+                
+                <!-- File Upload Interface -->
+                <div class="upload-interface" id="uploadInterface">
+                    <h3 class="upload-title">UPLOAD YOUR TRACKS</h3>
+                    
+                    <!-- Important Note -->
+                    <div class="important-note">
+                        <div class="note-title">IMPORTANT NOTE:</div>
+                        <p class="note-text">
+                            <span class="note-highlight">All files must be uploaded in a single Google Drive link</span> 
+                            to avoid errors and ensure fast delivery. Please compress your files into a ZIP folder 
+                            and upload to Google Drive before proceeding.
+                        </p>
+                    </div>
+                    
+                    <!-- Google Drive Link -->
+                    <div class="drive-link-section">
+                        <label class="section-label">Google Drive Link *</label>
+                        <input type="text" class="drive-input" id="driveLink" placeholder="https://drive.google.com/..." required>
+                    </div>
+                    
+                    <!-- Vocals Section -->
+                    <div class="upload-section" id="vocalsSection">
+                        <div class="section-header">
+                            <label class="section-label">Vocals (Multiple files allowed)</label>
+                            <button class="add-file-btn" id="addVocalBtn">+</button>
+                        </div>
+                        <div class="file-inputs" id="vocalInputs">
+                            <div class="file-input-group">
+                                <input type="text" class="file-input vocal-input" placeholder="Vocal track 1 (e.g., main_vocal.wav)" required>
+                                <button class="remove-file-btn" onclick="removeFileInput(this)">×</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Adlibs Section -->
+                    <div class="upload-section" id="adlibsSection">
+                        <div class="section-header">
+                            <label class="section-label">Adlibs (Multiple files allowed)</label>
+                            <button class="add-file-btn" id="addAdlibBtn">+</button>
+                        </div>
+                        <div class="file-inputs" id="adlibInputs">
+                            <div class="file-input-group">
+                                <input type="text" class="file-input adlib-input" placeholder="Adlib track 1 (e.g., adlib_1.wav)" required>
+                                <button class="remove-file-btn" onclick="removeFileInput(this)">×</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Beat Section -->
+                    <div class="upload-section" id="beatSection">
+                        <div class="section-header">
+                            <label class="section-label">Beat (One file only)</label>
+                            <button class="add-file-btn disabled" id="addBeatBtn" disabled>+</button>
+                        </div>
+                        <div class="file-inputs" id="beatInputs">
+                            <div class="file-input-group">
+                                <input type="text" class="file-input beat-input" placeholder="Beat file (e.g., beat_prod.wav)" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button class="submit-button" id="submitButton" disabled>
+                        <i class="fas fa-paper-plane"></i> SEND TO MIX8EAT@GMAIL.COM
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-logo-container">
+                <img src="https://i.postimg.cc/wMv4Jv86/Whats-App-Image-2025-12-18-at-10-26-12-AM-(1).png" alt="MIX BEAT Logo" class="footer-logo-img">
+                <div class="footer-logo-text">MIX BEAT ENGINEERING</div>
+            </div>
+            <p class="footer-text">
+                Professional sound engineering services using industry-standard equipment and techniques. 
+                We specialize in vocal processing, mixing, and mastering for all genres.
+            </p>
+            <p style="color: var(--metallic-gray);">© 2025 MIX BEAT ENGINEERING. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Cinematic Intro
+        document.addEventListener('DOMContentLoaded', function() {
+            const intro = document.getElementById('cinematic-intro');
+            const mainContent = document.querySelector('.main-content');
+            const notification = document.getElementById('notification');
+            const notificationClose = document.querySelector('.notification-close');
+            const startButton = document.getElementById('startButton');
+            const uploadInterface = document.getElementById('uploadInterface');
+            const submitButton = document.getElementById('submitButton');
+            const driveLinkInput = document.getElementById('driveLink');
+            
+            // File counters
+            let vocalCount = 1;
+            let adlibCount = 1;
+            
+            // Show intro for 4 seconds then transition to main content
+            setTimeout(() => {
+                intro.style.opacity = '0';
+                
+                setTimeout(() => {
+                    intro.style.display = 'none';
+                    mainContent.classList.add('active');
+                    
+                    // Initialize compressor animation
+                    initCompressor();
+                }, 1000);
+            }, 4000);
+            
+            // Initialize compressor with animations
+            function initCompressor() {
+                const gainKnob = document.getElementById('gainKnob');
+                const peakKnob = document.getElementById('peakKnob');
+                const outputKnob = document.getElementById('outputKnob');
+                const inputLevel = document.getElementById('inputLevel');
+                const outputLevel = document.getElementById('outputLevel');
+                
+                // Randomize initial knob positions
+                setKnobPosition(gainKnob, 45);
+                setKnobPosition(peakKnob, 30);
+                setKnobPosition(outputKnob, 60);
+                
+                // Animate VU meters
+                animateVUMeter(inputLevel, 60);
+                animateVUMeter(outputLevel, 40);
+                
+                // Add knob interaction
+                [gainKnob, peakKnob, outputKnob].forEach(knob => {
+                    knob.addEventListener('mousedown', startKnobDrag);
+                });
+            }
+            
+            // Set knob position (0-100%)
+            function setKnobPosition(knob, percentage) {
+                const indicator = knob.querySelector('.knob-indicator');
+                const degrees = (percentage / 100) * 330 - 165; // -165 to 165 degrees
+                indicator.style.transform = `translate(0, -50%) rotate(${degrees}deg)`;
+            }
+            
+            // Animate VU meter
+            function animateVUMeter(meter, targetPercentage) {
+                let current = 0;
+                const interval = setInterval(() => {
+                    if (current >= targetPercentage) {
+                        clearInterval(interval);
+                        // Add random fluctuations
+                        setInterval(() => {
+                            const fluctuation = targetPercentage + (Math.random() * 20 - 10);
+                            meter.style.height = Math.min(Math.max(fluctuation, 10), 90) + '%';
+                        }, 300);
+                        return;
+                    }
+                    current += 2;
+                    meter.style.height = current + '%';
+                }, 20);
+            }
+            
+            // Knob dragging functionality
+            function startKnobDrag(e) {
+                const knob = e.currentTarget;
+                const indicator = knob.querySelector('.knob-indicator');
+                const rect = knob.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                function onMouseMove(e) {
+                    const x = e.clientX - centerX;
+                    const y = centerY - e.clientY; // Inverted Y axis
+                    let degrees = Math.atan2(y, x) * (180 / Math.PI);
+                    
+                    // Convert to 0-330 range with offset
+                    degrees = (degrees + 180) % 360;
+                    if (degrees > 330) degrees = 330;
+                    
+                    const percentage = (degrees / 330) * 100;
+                    setKnobPosition(knob, percentage);
+                    
+                    // Update VU meters based on knob
+                    const inputLevel = document.getElementById('inputLevel');
+                    const outputLevel = document.getElementById('outputLevel');
+                    
+                    if (knob.id === 'gainKnob') {
+                        inputLevel.style.height = (40 + percentage * 0.4) + '%';
+                    } else if (knob.id === 'outputKnob') {
+                        outputLevel.style.height = (30 + percentage * 0.5) + '%';
+                    }
+                }
+                
+                function onMouseUp() {
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                }
+                
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+            }
+            
+            // Start button click handler
+            startButton.addEventListener('click', function() {
+                // Animate button press
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                
+                // Show upload interface with animation
+                setTimeout(() => {
+                    uploadInterface.classList.add('active');
+                    this.style.display = 'none';
+                }, 300);
+            });
+            
+            // Add vocal file input
+            document.getElementById('addVocalBtn').addEventListener('click', function() {
+                vocalCount++;
+                const inputGroup = document.createElement('div');
+                inputGroup.className = 'file-input-group';
+                inputGroup.innerHTML = `
+                    <input type="text" class="file-input vocal-input" placeholder="Vocal track ${vocalCount} (e.g., vocal_${vocalCount}.wav)" required>
+                    <button class="remove-file-btn" onclick="removeFileInput(this)">×</button>
+                `;
+                document.getElementById('vocalInputs').appendChild(inputGroup);
+            });
+            
+            // Add adlib file input
+            document.getElementById('addAdlibBtn').addEventListener('click', function() {
+                adlibCount++;
+                const inputGroup = document.createElement('div');
+                inputGroup.className = 'file-input-group';
+                inputGroup.innerHTML = `
+                    <input type="text" class="file-input adlib-input" placeholder="Adlib track ${adlibCount} (e.g., adlib_${adlibCount}.wav)" required>
+                    <button class="remove-file-btn" onclick="removeFileInput(this)">×</button>
+                `;
+                document.getElementById('adlibInputs').appendChild(inputGroup);
+            });
+            
+            // Remove file input (global function)
+            window.removeFileInput = function(button) {
+                const inputGroup = button.parentElement;
+                if (inputGroup.parentElement.children.length > 1) {
+                    inputGroup.remove();
+                }
+            };
+            
+            // Enable submit button when drive link is filled
+            driveLinkInput.addEventListener('input', function() {
+                const vocalInputs = document.querySelectorAll('.vocal-input');
+                const adlibInputs = document.querySelectorAll('.adlib-input');
+                const beatInput = document.querySelector('.beat-input');
+                
+                let allFilled = this.value.trim() !== '' && 
+                               beatInput.value.trim() !== '';
+                
+                // Check at least one vocal and one adlib
+                let hasVocal = false;
+                let hasAdlib = false;
+                
+                vocalInputs.forEach(input => {
+                    if (input.value.trim() !== '') hasVocal = true;
+                });
+                
+                adlibInputs.forEach(input => {
+                    if (input.value.trim() !== '') hasAdlib = true;
+                });
+                
+                submitButton.disabled = !(allFilled && hasVocal && hasAdlib);
+            });
+            
+            // Add input listeners to all file inputs
+            document.addEventListener('input', function(e) {
+                if (e.target.classList.contains('file-input')) {
+                    driveLinkInput.dispatchEvent(new Event('input'));
+                }
+            });
+            
+            // Submit button click handler
+            submitButton.addEventListener('click', function() {
+                if (this.disabled) return;
+                
+                // Collect all data
+                const driveLink = driveLinkInput.value.trim();
+                
+                const vocalFiles = [];
+                document.querySelectorAll('.vocal-input').forEach(input => {
+                    if (input.value.trim()) vocalFiles.push(input.value.trim());
+                });
+                
+                const adlibFiles = [];
+                document.querySelectorAll('.adlib-input').forEach(input => {
+                    if (input.value.trim()) adlibFiles.push(input.value.trim());
+                });
+                
+                const beatFile = document.querySelector('.beat-input').value.trim();
+                
+                // Create email content
+                const subject = 'Sound Engineering Project Submission - MIX BEAT';
+                const body = `
+Sound Engineering Project Submission
+
+Google Drive Link: ${driveLink}
+
+VOCAL FILES (${vocalFiles.length}):
+${vocalFiles.map(file => `• ${file}`).join('\n')}
+
+ADLIB FILES (${adlibFiles.length}):
+${adlibFiles.map(file => `• ${file}`).join('\n')}
+
+BEAT FILE:
+• ${beatFile}
+
+Submission Date: ${new Date().toLocaleDateString()}
+                `;
+                
+                // Create mailto link
+                const mailtoLink = `mailto:mix8eat@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                // Open email client
+                window.location.href = mailtoLink;
+                
+                // Show success notification
+                setTimeout(() => {
+                    notification.classList.add('active');
+                }, 1000);
+            });
+            
+            // Close notification
+            notificationClose.addEventListener('click', function() {
+                notification.classList.remove('active');
+            });
+            
+            // Add keyboard navigation for compressor
+            document.addEventListener('keydown', function(e) {
+                const knobs = ['gainKnob', 'peakKnob', 'outputKnob'];
+                const activeKnob = document.querySelector('.knob:hover');
+                
+                if (activeKnob && (e.key === 'ArrowUp' || e.key === 'ArrowRight')) {
+                    e.preventDefault();
+                    // Simulate knob turn clockwise
+                    const indicator = activeKnob.querySelector('.knob-indicator');
+                    const currentTransform = indicator.style.transform;
+                    const match = currentTransform.match(/rotate\(([-\d.]+)deg\)/);
+                    if (match) {
+                        let degrees = parseFloat(match[1]) + 10;
+                        if (degrees > 165) degrees = 165;
+                        indicator.style.transform = `translate(0, -50%) rotate(${degrees}deg)`;
+                    }
+                } else if (activeKnob && (e.key === 'ArrowDown' || e.key === 'ArrowLeft')) {
+                    e.preventDefault();
+                    // Simulate knob turn counter-clockwise
+                    const indicator = activeKnob.querySelector('.knob-indicator');
+                    const currentTransform = indicator.style.transform;
+                    const match = currentTransform.match(/rotate\(([-\d.]+)deg\)/);
+                    if (match) {
+                        let degrees = parseFloat(match[1]) - 10;
+                        if (degrees < -165) degrees = -165;
+                        indicator.style.transform = `translate(0, -50%) rotate(${degrees}deg)`;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
